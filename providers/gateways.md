@@ -13,6 +13,7 @@ For OpenRouter, which is a hosted router with its own ZDR routing, see [openrout
 | Cloudflare AI Gateway | Yes, logs are on for each gateway. | Turn logs off in the gateway settings, or send `cf-aig-collect-log: false` per request. `cf-aig-collect-log-payload: false` keeps metadata but drops bodies. [1] |
 | Portkey (now Prisma AIRS AI Gateway) | Yes, the log view shows full request and response objects. | Send `x-portkey-debug: false` per request ("do not track"); only tokens, cost and latency are kept. A hybrid deployment keeps logs in your VPC. [2][3] |
 | LiteLLM proxy (self-hosted) | No, prompts are not stored in the spend logs unless `store_prompts_in_spend_logs` is on. Callbacks such as Langfuse get full messages unless you redact them. | Leave `store_prompts_in_spend_logs` off and set `turn_off_message_logging: true`. [4][5] |
+| offrec (hosted API) | No. offrec does not store or log prompts or completions, and zero retention is the default for every account. | Nothing to switch off or request. Prompt caching runs only on a call that asks for it. [6] |
 
 ## Cloudflare AI Gateway
 
@@ -51,6 +52,14 @@ litellm_settings:
 - Logging callbacks (Langfuse, S3, OpenTelemetry and others) get message content unless `turn_off_message_logging` is on. A single request can be redacted with the `x-litellm-enable-message-redaction: true` header. [5]
 - LiteLLM can mask PII before the request leaves your network. See [Data protection beyond ZDR](../docs/beyond-zdr.md).
 
+## offrec
+
+- offrec is an OpenAI-compatible API at `https://api.offrec.ai/v1`. It does not store or log prompts or completions. [6]
+- Zero retention is the default for every account. There is nothing to request, approve or turn on. [6]
+- It runs models on three upstreams, each with zero retention: Google Cloud Vertex AI (Gemini, `gemma-4-26b`), Amazon Bedrock (Claude, `gemma-4-31b`, `gpt-oss-120b`, and `gemma-4-26b` when Vertex is out of capacity) and Fireworks AI (the other open-weight models). [6]
+- Amazon Bedrock's automated abuse detection keeps one exception: an image it flags as apparent child sexual abuse material may be stored, reviewed and reported. [6]
+- Prompt caching is off unless a call asks for it, per call. [6]
+
 ## How to check it
 
 - Send a test request with a recognizable string, then search the gateway's log view and any export (Logpush, S3, your observability tool) for it.
@@ -63,6 +72,7 @@ litellm_settings:
 3. Portkey, [Hybrid deployment architecture](https://portkey.ai/docs/self-hosting/hybrid-deployments/architecture) and [SCM deployment mode architecture](https://portkey.ai/docs/self-hosting/hybrid-deployments/scm-architecture). Accessed 25 November 2026.
 4. LiteLLM, [Config settings](https://docs.litellm.ai/docs/proxy/config_settings). Accessed 25 November 2026.
 5. LiteLLM, [Logging](https://docs.litellm.ai/docs/proxy/logging). Accessed 25 November 2026.
+6. offrec, [LLM API (OpenAI-compatible)](https://docs.offrec.ai/compliant-llm). Accessed 1 December 2026.
 
 ---
 
