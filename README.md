@@ -31,7 +31,7 @@ One page per provider: defaults, how to turn ZDR on, exceptions, how to check it
 | | Provider | Default retention | ZDR |
 | :-: | :--- | :--- | :--- |
 | <img src="assets/logos/openai.png" width="24" alt=""> | [**OpenAI**](providers/openai.md) | Abuse logs up to 30 days | On request |
-| <img src="assets/logos/anthropic.png" width="24" alt=""> | [**Anthropic**](providers/anthropic.md) | Deleted within 30 days | On request |
+| <img src="assets/logos/anthropic.png" width="24" alt=""> | [**Anthropic**](providers/anthropic.md) | Deleted within 30 days | On request; flagged chats and newest models excepted |
 | <img src="assets/logos/google-vertex-ai.png" width="24" alt=""> | [**Google Vertex AI**](providers/google-vertex-ai.md) | 24h cache; flagged prompts up to 90 days | On request |
 | <img src="assets/logos/azure-openai.png" width="24" alt=""> | [**Azure OpenAI**](providers/azure-openai.md) | Flagged content can be stored for review | On request, ending for models from 1 Nov 2026 |
 | <img src="assets/logos/aws-bedrock.png" width="24" alt=""> | [**AWS Bedrock**](providers/aws-bedrock.md) | Most models keep nothing; some keep up to 30 days | Self-serve |
