@@ -6,7 +6,7 @@
 
 **Which LLM providers offer zero data retention, how to turn it on, and what it still doesn't cover.**
 
-16 providers · every claim linked to the provider's own docs
+17 providers · every claim linked to the provider's own docs
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Maintained](https://img.shields.io/badge/maintained-yes-green.svg)](https://github.com/abubakarsiddik31/zdr/graphs/commit-activity)
@@ -47,6 +47,7 @@ One page per provider: defaults, how to turn ZDR on, exceptions, how to check it
 | <img src="assets/logos/mistral-ai.png" width="24" alt=""> | [**Mistral AI**](providers/mistral-ai.md) | 30 rolling days | On request |
 | <img src="assets/logos/hugging-face.png" width="24" alt=""> | [**Hugging Face**](providers/hugging-face-inference-endpoints.md) | No payloads stored; logs 30 days | Default |
 | <img src="assets/logos/ollama.png" width="24" alt=""> | [**Ollama**](providers/ollama.md) | Local: stays on your machine; Cloud: not logged | Default |
+| | [**BroadNet Inference**](providers/broadnet-inference.md) | No content stored; accounting records only | Default |
 
 ### Gateways and others
 
